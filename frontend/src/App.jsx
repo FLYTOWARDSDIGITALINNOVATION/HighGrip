@@ -25,6 +25,11 @@ import OrdersPage from "./pages/OrdersPage"; // ✅ Import Orders Page
 import Profile from "./pages/Profile";
 import AboutPage from "./pages/AboutPage";
 import Contact from "./pages/Contact";
+import NonSlipSocksPage from "./pages/NonSlipSocksPage";
+import PrivacyPolicyPage from "./pages/PrivacyPolicyPage";
+import TermsPage from "./pages/TermsPage";
+import RefundPolicyPage from "./pages/RefundPolicyPage";
+import ShippingPolicyPage from "./pages/ShippingPolicyPage";
 function ScrollToTop() {
   const { pathname } = useLocation();
   useEffect(() => {
@@ -50,6 +55,11 @@ function App() {
             <Route path="/about" element={<AboutPage />} />
             <Route path="/customer-service" element={<Navigate to="/about" replace />} />
             <Route path="/contact" element={<Contact />} />
+            <Route path="/non-slip-socks" element={<NonSlipSocksPage />} />
+            <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
+            <Route path="/terms-and-conditions" element={<TermsPage />} />
+            <Route path="/refund-policy" element={<RefundPolicyPage />} />
+            <Route path="/shipping-policy" element={<ShippingPolicyPage />} />
             <Route path="/wishlist" element={<WishlistPage />} />
             <Route path="/cart" element={<CartPage />} />
             <Route path="/checkout" element={<Checkout />} />

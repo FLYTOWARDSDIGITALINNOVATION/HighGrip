@@ -1,5 +1,5 @@
 import API_BASE_URL from "../apiConfig";
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import {
   MapPin,
   Phone,
@@ -18,6 +18,123 @@ import Header from "../components/Header";
 import Footer from "../components/Footer";
 
 const Contact = () => {
+  useEffect(() => {
+    document.title = "Get in Touch With a Grip Socks Manufacturer";
+
+    const setMeta = (attr, key, content) => {
+      let el = document.querySelector(`meta[${attr}="${key}"]`);
+      if (!el) {
+        el = document.createElement("meta");
+        el.setAttribute(attr, key);
+        document.head.appendChild(el);
+      }
+      el.setAttribute("content", content);
+    };
+
+    setMeta("name", "description", "Need grip socks for your business or customers? Connect with HighGrip Socks to discuss product options, bulk orders and pricing.");
+    setMeta("name", "robots", "index, follow");
+    setMeta("property", "og:type", "website");
+    setMeta("property", "og:site_name", "High Grip Socks");
+    setMeta("property", "og:title", "Get in Touch With a Grip Socks Manufacturer");
+    setMeta("property", "og:description", "Need grip socks for your business or customers? Connect with HighGrip Socks to discuss product options, bulk orders and pricing.");
+    setMeta("property", "og:url", "https://highgripsocks.com/contact");
+    setMeta("property", "og:image", "https://highgripsocks.com/highgrip-header-logo.png");
+    setMeta("name", "twitter:card", "summary_large_image");
+    setMeta("name", "twitter:title", "Get in Touch With a Grip Socks Manufacturer");
+    setMeta("name", "twitter:description", "Need grip socks for your business or customers? Connect with HighGrip Socks to discuss product options, bulk orders and pricing.");
+    setMeta("name", "twitter:image", "https://highgripsocks.com/highgrip-header-logo.png");
+
+    let canonical = document.querySelector('link[rel="canonical"]');
+    if (!canonical) {
+      canonical = document.createElement("link");
+      canonical.setAttribute("rel", "canonical");
+      document.head.appendChild(canonical);
+    }
+    canonical.setAttribute("href", "https://highgripsocks.com/contact");
+
+    let ldJson = document.querySelector('script[type="application/ld+json"]');
+    if (!ldJson) {
+      ldJson = document.createElement("script");
+      ldJson.setAttribute("type", "application/ld+json");
+      document.head.appendChild(ldJson);
+    }
+    ldJson.textContent = JSON.stringify({
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://highgripsocks.com/#organization",
+          name: "High Grip Socks",
+          alternateName: "High Grip Socks Company",
+          url: "https://highgripsocks.com/",
+          logo: {
+            "@type": "ImageObject",
+            "@id": "https://highgripsocks.com/#logo",
+            url: "https://highgripsocks.com/highgrip-header-logo.png",
+            contentUrl: "https://highgripsocks.com/highgrip-header-logo.png",
+            caption: "High Grip Socks Company",
+          },
+          email: "info@highgripsox.com",
+          telephone: "+91 86068 17667",
+          address: {
+            "@type": "PostalAddress",
+            streetAddress: "Lakshmi Textile, Shed No. 9, SIDCO Colony, Madurai Main Road",
+            addressLocality: "Theni",
+            addressRegion: "Tamil Nadu",
+            addressCountry: "IN",
+          },
+          contactPoint: {
+            "@type": "ContactPoint",
+            contactType: "sales",
+            telephone: "+91 86068 17667",
+            email: "info@highgripsox.com",
+            availableLanguage: ["en"],
+          },
+          areaServed: [{ "@type": "Place", name: "Tamil Nadu" }],
+          knowsAbout: [
+            "Ankle Socks - Half Terry",
+            "Ankle Socks - Full Terry",
+            "Full Length Socks",
+            "Full Length Socks - Half Terry",
+            "Full Length Socks - Full Terry",
+            "Hero Socks - Knee Length",
+            "Footi Socks",
+            "Medical Socks - Printing",
+            "High Grip - Printing",
+            "Leg Cup",
+            "Hand Cup",
+          ],
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://highgripsocks.com/#website",
+          url: "https://highgripsocks.com/",
+          name: "High Grip Socks",
+          publisher: { "@id": "https://highgripsocks.com/#organization" },
+        },
+        {
+          "@type": "ContactPage",
+          "@id": "https://highgripsocks.com/contact#webpage",
+          url: "https://highgripsocks.com/contact",
+          name: "Get in Touch With a Grip Socks Manufacturer",
+          description: "Need grip socks for your business or customers? Connect with HighGrip Socks to discuss product options, bulk orders and pricing.",
+          inLanguage: "en",
+          isPartOf: { "@id": "https://highgripsocks.com/#website" },
+          about: { "@id": "https://highgripsocks.com/#organization" },
+          breadcrumb: { "@id": "https://highgripsocks.com/contact#breadcrumb" },
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://highgripsocks.com/contact#breadcrumb",
+          itemListElement: [
+            { "@type": "ListItem", position: 1, name: "Home", item: "https://highgripsocks.com/" },
+            { "@type": "ListItem", position: 2, name: "Contact Grip Socks Manufacturer", item: "https://highgripsocks.com/contact" },
+          ],
+        },
+      ],
+    });
+  }, []);
+
   const user = JSON.parse(localStorage.getItem("user") || "null");
 
   const [name, setName] = useState(user?.name || "");

@@ -19,7 +19,10 @@ const AdminLayout = ({ children }) => {
   const [sidebarOpen, setSidebarOpen] = useState(() =>
     typeof window !== "undefined" ? window.innerWidth > 900 : true
   );
-  const [expandedMenu, setExpandedMenu] = useState(null);
+  const [expandedMenu, setExpandedMenu] = useState(() => {
+    const catalogPaths = ["/admin/add-product", "/admin/remove-product", "/admin/add-category"];
+    return catalogPaths.includes(location.pathname) ? "Catalog" : null;
+  });
   const [showLogoutConfirm, setShowLogoutConfirm] = useState(false);
 
   const handleNavigate = (path) => {

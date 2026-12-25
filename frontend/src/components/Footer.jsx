@@ -89,6 +89,16 @@ const Footer = () => {
         </div>
 
         <div className="footer-column">
+          <h4 className="footer-col-title">POLICIES</h4>
+          <ul className="footer-links">
+            <li><Link to="/privacy-policy">Privacy Policy</Link></li>
+            <li><Link to="/terms-and-conditions">Terms &amp; Conditions</Link></li>
+            <li><Link to="/refund-policy">Refund &amp; Cancellation Policy</Link></li>
+            <li><Link to="/shipping-policy">Shipping &amp; Delivery Policy</Link></li>
+          </ul>
+        </div>
+
+        <div className="footer-column">
           <h4 className="footer-col-title">PRODUCTS</h4>
           <ul className="footer-links">
             {productCategories.map((item) => (

@@ -803,6 +803,23 @@
 @media (max-width: 600px) {
   .new-arrivals-section {
     padding: 56px 16px 40px;
+    position: relative;
+  }
+
+  .new-arrivals-controls {
+    position: absolute;
+    top: 52%;
+    left: 12px;
+    right: 12px;
+    transform: translateY(-50%);
+    display: flex;
+    justify-content: space-between;
+    pointer-events: none;
+    z-index: 5;
+  }
+
+  .new-arrivals-controls button {
+    pointer-events: auto;
   }
 
   .new-arrivals-grid {
@@ -810,8 +827,10 @@
   }
 
   .new-arrivals-grid > * {
-    flex: 0 0 74%;
-    min-width: 210px;
+    flex: 0 0 100%;
+    min-width: 100%;
+    padding: 0 36px;
+    box-sizing: border-box;
   }
 
   .arrival-tab-btn {
@@ -962,14 +981,14 @@
 
 @media (max-width: 820px) {
   .better-fit-section {
-    padding: 40px 16px 52px;
+    padding: 28px 16px 36px;
   }
 
   .better-fit-inner {
     grid-template-columns: 1fr;
-    gap: 24px;
-    padding: 36px 24px;
-    border-radius: 22px;
+    gap: 16px;
+    padding: 0 18px 24px;
+    border-radius: 20px;
   }
 
   .better-fit-copy {
@@ -978,20 +997,31 @@
     text-align: center;
   }
 
+  .better-fit-headline {
+    font-size: 26px;
+    margin-bottom: 16px;
+  }
+
+  .better-fit-cta {
+    padding: 12px 20px;
+    font-size: 13px;
+  }
+
   .bf-subtext {
-    margin-bottom: 24px;
+    margin-bottom: 16px;
   }
 
   .better-fit-visual {
-    min-height: 300px;
+    order: -1;
+    min-height: 200px;
   }
 
   .bf-pink-circle {
-    width: 270px;
-    height: 270px;
+    width: 190px;
+    height: 190px;
   }
 
   .bf-socks-img {
-    height: 310px;
+    height: 215px;
   }
 }
