@@ -1,5 +1,12 @@
 import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import {
+  FaClipboardList,
+  FaSocks,
+  FaCheckCircle,
+  FaCogs,
+  FaShippingFast,
+} from "react-icons/fa";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 import "./NonSlipSocksPage.css";
@@ -26,6 +33,26 @@ const NonSlipSocksPage = () => {
     }
     metaDesc.content =
       "Slipping on smooth floors can affect your comfort and balance. Choose HighGrip non slip socks for better grip and comfort. Explore our range today.";
+  }, []);
+
+  useEffect(() => {
+    const rows = document.querySelectorAll(".nss-tl-row");
+    if (!rows.length) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.2 }
+    );
+
+    rows.forEach((row) => observer.observe(row));
+    return () => observer.disconnect();
   }, []);
 
   const whyChooseItems = [
@@ -238,13 +265,49 @@ const NonSlipSocksPage = () => {
               final delivery, we keep you informed about your order at every stage.
             </p>
           </div>
-          <div className="nss-grid-5">
-            {processSteps.map((item, idx) => (
-              <div className="nss-card" key={idx}>
-                <h3>{item.step}</h3>
-                <p>{item.desc}</p>
-              </div>
-            ))}
+          <div className="nss-process-timeline">
+            {processSteps.map((item, idx) => {
+              const stepNum = String(idx + 1).padStart(2, "0");
+              const isEven = idx % 2 === 1;
+              const cleanTitle = item.step.replace(/^\d+\.\s*/, "");
+              const stepIcons = [
+                <FaClipboardList key="1" size={24} />,
+                <FaSocks key="2" size={24} />,
+                <FaCheckCircle key="3" size={24} />,
+                <FaCogs key="4" size={24} />,
+                <FaShippingFast key="5" size={24} />,
+              ];
+
+              return (
+                <div
+                  className={`nss-tl-row ${isEven ? "is-right" : "is-left"} nss-tl-step-${idx + 1}`}
+                  key={idx}
+                >
+                  <div className="nss-tl-pill-wrap">
+                    <div className="nss-tl-pill">
+                      <div className="nss-tl-pill-text">
+                        <h3>{cleanTitle}</h3>
+                        <p>{item.desc}</p>
+                      </div>
+                      <div className="nss-tl-icon-circle" aria-hidden="true">
+                        {stepIcons[idx]}
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="nss-tl-center">
+                    <span className="nss-tl-dot" aria-hidden="true" />
+                  </div>
+
+                  <div className="nss-tl-label-wrap">
+                    <div className="nss-tl-step-label">
+                      <span className="nss-tl-step-word">STEP</span>
+                      <span className="nss-tl-step-num">{stepNum}</span>
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>
