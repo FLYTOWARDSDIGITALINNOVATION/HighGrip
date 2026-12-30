@@ -74,7 +74,10 @@ export default function Home() {
 
   useEffect(() => {
     fetch(`${API_BASE_URL}/products`)
-      .then((res) => res.json())
+      .then((res) => {
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return res.json();
+      })
       .then((data) => {
         const list = Array.isArray(data) ? data : [];
         setAllProducts(list);
@@ -86,7 +89,10 @@ export default function Home() {
       });
 
     fetch(`${API_BASE_URL}/categories`)
-      .then((res) => res.json())
+      .then((res) => {
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return res.json();
+      })
       .then((data) => setCategories(Array.isArray(data) ? data : []))
       .catch((err) => console.error("Failed to fetch categories", err));
   }, []);

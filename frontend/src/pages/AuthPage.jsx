@@ -96,9 +96,20 @@ const AuthPage = () => {
         body: JSON.stringify({ email, password })
       });
 
-      const data = await res.json();
+      const contentType = res.headers.get("content-type") || "";
+      const data = contentType.includes("application/json")
+        ? await res.json()
+        : null;
 
-      if (!res.ok || !data?.user || !data?.token) {
+      if (!res.ok) {
+        setError(
+          data?.message ||
+            "Server is temporarily unavailable. Please try again in a moment."
+        );
+        return;
+      }
+
+      if (!data?.user || !data?.token) {
         setError(data?.message || "Invalid credentials");
         return;
       }

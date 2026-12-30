@@ -18,7 +18,29 @@ app.use("/uploads", express.static("uploads"));
 /* ================= MONGODB ================= */
 connectDB()
   .then(() => console.log("MongoDB Connected"))
-  .catch((err) => console.log(err));
+  .catch((err) => console.error("MongoDB connection error:", err.message));
+
+/* ================= HEALTH & DB GUARD ================= */
+const healthHandler = (req, res) => {
+  const dbConnected = mongoose.connection.readyState === 1;
+  res.status(dbConnected ? 200 : 503).json({
+    ok: dbConnected,
+    server: "up",
+    database: dbConnected ? "connected" : "disconnected",
+  });
+};
+
+app.get("/api/health", healthHandler);
+app.get("/health", healthHandler);
+
+app.use((req, res, next) => {
+  if (mongoose.connection.readyState !== 1) {
+    return res
+      .status(503)
+      .json({ message: "Database unavailable. Please try again shortly." });
+  }
+  next();
+});
 
 /* ================= IMAGE UPLOAD ================= */
 const storage = multer.diskStorage({
@@ -345,30 +367,34 @@ app.post("/signup", async (req, res) => {
 
 // LOGIN
 app.post("/login", async (req, res) => {
-  const { email, password } = req.body;
+  try {
+    const { email, password } = req.body;
 
-  const user = await User.findOne({ email });
-  if (!user) return res.status(401).json({ message: "Invalid credentials" });
+    const user = await User.findOne({ email });
+    if (!user) return res.status(401).json({ message: "Invalid credentials" });
 
-  const isMatch = await bcrypt.compare(password, user.password);
-  if (!isMatch) return res.status(401).json({ message: "Invalid credentials" });
+    const isMatch = await bcrypt.compare(password, user.password);
+    if (!isMatch) return res.status(401).json({ message: "Invalid credentials" });
 
-  const token = jwt.sign(
-    { id: user._id, isAdmin: user.isAdmin },
-    process.env.JWT_SECRET || "SECRET_KEY",
-    { expiresIn: "1d" }
-  );
+    const token = jwt.sign(
+      { id: user._id, isAdmin: user.isAdmin },
+      process.env.JWT_SECRET || "SECRET_KEY",
+      { expiresIn: "1d" }
+    );
 
-
-  res.json({
-    token,
-    user: {
-      id: user._id,
-      name: user.name,
-      email: user.email,
-      isAdmin: user.isAdmin,
-    },
-  });
+    res.json({
+      token,
+      user: {
+        id: user._id,
+        name: user.name,
+        email: user.email,
+        isAdmin: user.isAdmin,
+      },
+    });
+  } catch (err) {
+    console.error("Login error:", err.message);
+    res.status(500).json({ message: "Login failed. Please try again." });
+  }
 });
 
 // ADD ADDRESS
@@ -608,7 +634,14 @@ app.put(
 /* ================= USER ================= */
 
 // PRODUCTS
-app.get("/products", async (req, res) => res.json(await Product.find()));
+app.get("/products", async (req, res) => {
+  try {
+    res.json(await Product.find());
+  } catch (err) {
+    console.error("Failed to fetch products:", err.message);
+    res.status(500).json({ message: "Failed to fetch products" });
+  }
+});
 app.get("/products/:id", async (req, res) =>
   res.json(await Product.findById(req.params.id))
 );
